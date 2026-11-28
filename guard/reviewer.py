@@ -31,7 +31,11 @@ Rules:
 
 
 def review_diff(diff: str, cfg: Config) -> Review:
-    client = genai.Client(api_key=cfg.gemini_api_key)
+    # System instructions and structured output need the v1beta API surface.
+    client = genai.Client(
+        api_key=cfg.gemini_api_key,
+        http_options=types.HttpOptions(api_version="v1beta"),
+    )
     response = client.models.generate_content(
         model=cfg.model,
         contents=f"Review this pull request diff.\n\n<diff>\n{diff}\n</diff>",
