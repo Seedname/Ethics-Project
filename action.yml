@@ -1,0 +1,40 @@
+name: 'AI PR Guard'
+description: 'Scans pull request diffs for AI-generated anti-patterns and security issues using Gemini, comments on findings, and can block merging.'
+author: 'your-github-username'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  gemini-api-key:
+    description: 'Gemini API key (store it as a repository secret).'
+    required: true
+  github-token:
+    description: 'Token used to read the PR and post comments.'
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: 'Gemini model name.'
+    required: false
+    default: 'gemini-2.5-flash'
+  fail-on:
+    description: 'Fail the check at or above this severity: low, medium, high, critical, or none.'
+    required: false
+    default: 'high'
+  override-label:
+    description: 'If this label is on the PR, the check passes even with blocking findings.'
+    required: false
+    default: 'ai-guard-override'
+  ignore-paths:
+    description: 'Comma-separated globs to skip, e.g. "docs/*,*.lock".'
+    required: false
+    default: '*.lock,package-lock.json,pnpm-lock.yaml,dist/*,*.min.js,*.map'
+  max-diff-chars:
+    description: 'Maximum diff size sent to the model (the rest is truncated).'
+    required: false
+    default: '60000'
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
