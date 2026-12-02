@@ -1,5 +1,5 @@
 name: 'AI PR Guard'
-description: 'Scans pull request diffs for AI-generated anti-patterns and security issues using Gemini, comments on findings, and can block merging.'
+description: 'Review PR diffs with Gemini for security flaws and AI-generated code anti-patterns. Comments and can block merges.'
 author: 'Seedname'
 
 branding:

@@ -88,3 +88,11 @@ def test_upsert_comment():
 def test_gemini_schema_accepts_models():
     from google.genai import types
     types.GenerateContentConfig(response_schema=Review, response_mime_type="application/json")
+
+
+def test_footer_discloses_ai_and_links_feedback():
+    review = Review(summary="s", findings=[])
+    body = render_comment(review, Outcome.CLEAN, "abcdef123", make_cfg(), truncated=False)
+    assert "AI-generated review" in body
+    assert "`abcdef1`" in body  # short commit sha
+    assert "https://github.com/Seedname/Ethics-Project/issues" in body

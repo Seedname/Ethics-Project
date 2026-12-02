@@ -17,6 +17,15 @@ def _status_line(outcome: Outcome, cfg: Config) -> str:
     }[outcome]
 
 
+def _footer(sha: str, cfg: Config) -> str:
+    # Marketplace terms: disclose AI-generated content and give users a way to report bad output.
+    feedback = " · [Report a problem or bad output](https://github.com/Seedname/Ethics-Project/issues)"
+    return (
+        f"<sub>🤖 AI-generated review · Commit `{sha[:7]}` · model `{cfg.model}` · "
+        f"can be wrong, so verify before acting{feedback}</sub>"
+    )
+
+
 def render_comment(review: Review, outcome: Outcome, sha: str, cfg: Config, truncated: bool) -> str:
     lines = [MARKER, "## 🛡️ AI PR Guard", "", _status_line(outcome, cfg), "", review.summary, ""]
 
@@ -34,5 +43,5 @@ def render_comment(review: Review, outcome: Outcome, sha: str, cfg: Config, trun
 
     if truncated:
         lines.append("> ℹ️ The diff was large and was truncated; some changes were not reviewed.\n")
-    lines.append(f"<sub>Commit `{sha[:7]}` · model `{cfg.model}` · AI review can be wrong, so verify before acting.</sub>")
+    lines.append(_footer(sha, cfg))
     return "\n".join(lines)[:65000]
